@@ -2,17 +2,17 @@
 
 namespace music_catalog
 {
-	class CatalogObject {
-	private:
-		int id;
+    class CatalogObject
+    {
+    private:
+        int id;
 
-	public:
-		CatalogObject(int id);
+    public:
+        explicit CatalogObject(int id);                     // explict не позволяет компилятору использовать конструктор для преобразовани, если передано неявное значение
+        virtual ~CatalogObject() = default;
 
-		virtual ~CatalogObject() = default;
+        int getId() const;
 
-		int getId() const;
-
-		virtual void print() const = 0;
-	};
+        virtual void print() const = 0;
+    };
 }

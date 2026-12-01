@@ -6,24 +6,27 @@
 
 namespace music_catalog
 {
-	class Playlist : public CatalogObject
-	{
-	private: 
-		std::string name;
-		std::vector<int> trackIds;
+    class Playlist : public CatalogObject                   // Пользовательский плейлист, хранящий уникальные ID добавленных треков
+    {
+    private:
+        std::string name;                                   // Название плейлиста
+        std::vector<int> trackIds;                          // Динамический массив (вектор) для хранения ID треков
 
-	public:
-		Playlist(int id, const std::string& name);
+    public:
+        Playlist(int id, const std::string& name);
 
-		const std::string& getName() const;
-		const std::vector<int>& getTrackIds() const;
+        const std::string& getName() const;                 // Геттер названия плейлиста
 
-		void setName(const std::string& name);
+        const std::vector<int>& getTrackIds() const;        // Геттер вектора с ID треков
 
-		bool addTrack(int trackId);
-		bool removeTrack(int trackId);
-		bool containsTrack(int trackId) const;
+        void setName(const std::string& name);              // Сеттер для переименования плейлиста
 
-		void print() const override;
-	};
+        bool addTrack(int trackId);                         // Добавляем трек: возвращает false, если трек уже есть в плейлисте (дубликаты запрещены), и true при успешном добавлении
+
+        bool removeTrack(int trackId);                      // Удаляем трек: возвращает true, если трек был найден и удален, и false, если такого трека в списке не было
+
+        bool containsTrack(int trackId) const;              // Вспомогательный метод для проверки, добавлен ли конкретный трек в этот плейлист
+
+        void print() const override;
+    };
 }

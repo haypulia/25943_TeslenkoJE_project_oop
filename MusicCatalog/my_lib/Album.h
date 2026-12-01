@@ -5,22 +5,26 @@
 
 namespace music_catalog
 {
-	class Album : public CatalogObject {
-	private:
-		std::string name;
-		int artistId;
-		int releaseYear;
+    class Album : public CatalogObject                                   // Альбом с исполнителем по artistId и год выпуска
+    {
+    private:
+        std::string name;                                               // Название альбома
+        int artistId;                                                   // ID исполнителя
+        int releaseYear;                                                // Год выпуска альбома
 
-	public:
-		Album(int id, const std::string& name, int artistId, int releaseYear);
+    public:
+        Album(int id, const std::string& name, int artistId, int releaseYear);
 
-		const std::string& getName() const;
-		int getArtistId() const;
-		int getReleaseYear() const;
+        // Геттеры для безопасного получения значений приватных полей
+        const std::string& getName() const;
+        int getArtistId() const;
+        int getReleaseYear() const;
 
-		void setName(const std::string& name);
-		void setReleaseYear(int year);
+        // Сеттеры для изменения полей
+        void setName(const std::string& name);
+        void setReleaseYear(int year);
 
-		void print() const override;
-	};
+        // Переопределенный метод базового класса для вывода всей информации об альбоме
+        void print() const override;
+    };
 }
